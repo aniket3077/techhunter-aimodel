@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+.venv/
+env/
+venv/
+
+# Model outputs
+outputs_r3d18/
+outputs_r3d18_final/
+outputs_r3d18_run/
+*.pt
+
+# Datasets
+Balanced Accident Video Dataset/
+processed_clips/
+
+# OS files
+.DS_Store
+Thumbs.db

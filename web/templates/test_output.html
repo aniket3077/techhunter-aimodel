@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Model Test</title>
+</head>
+<body>
+    <h1>Upload Video to Test AI Model</h1>
+    <form id="upload-form">
+        <input type="file" id="video" name="video" accept="video/*" required>
+        <button type="submit">Predict Severity</button>
+    </form>
+    <pre id="result"></pre>
+    <script>
+        document.getElementById('upload-form').onsubmit = async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            document.getElementById('result').innerText = 'Processing...';
+            try {
+                const response = await fetch('/predict', { method: 'POST', body: formData });
+                const data = await response.json();
+                document.getElementById('result').innerText = JSON.stringify(data, null, 2);
+            } catch (err) {
+                document.getElementById('result').innerText = 'Error: ' + err.message;
+            }
+        };
+    </script>
+</body>
+</html>
